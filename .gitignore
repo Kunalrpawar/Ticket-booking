@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+backend/.env
+frontend/.env
+*.log
+.DS_Store
+playwright-report/
+test-results/
