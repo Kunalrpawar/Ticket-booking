@@ -1,9 +1,12 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import { Role } from '@prisma/client';
 import { env } from './config/env';
 import { prisma } from './config/prisma';
+import { authenticate, authorize } from './middleware/auth';
 import { errorHandler } from './middleware/errorHandler';
+import { authRouter } from './modules/auth/auth.routes';
 import { sendSuccess } from './shared/utils/response';
 
 export function createApp() {
@@ -28,6 +31,16 @@ export function createApp() {
         error: { code: 'SERVICE_UNAVAILABLE', message: 'Database connection unavailable' },
       });
     }
+  });
+
+  app.use('/api/auth', authRouter);
+
+  // Placeholder RBAC-protected route until Events module is implemented via TDD
+  app.post('/api/events', authenticate, authorize(Role.ADMIN), (_req, res) => {
+    res.status(501).json({
+      success: false,
+      error: { code: 'NOT_IMPLEMENTED', message: 'Events endpoint not yet implemented' },
+    });
   });
 
   app.use((_req, res) => {
