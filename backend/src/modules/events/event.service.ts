@@ -23,6 +23,8 @@ export interface SerializedEvent {
   totalSeats: number;
   availableSeats: number;
   imageUrl: string | null;
+  latitude: number | null;
+  longitude: number | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -40,6 +42,8 @@ export function serializeEvent(event: Event): SerializedEvent {
     totalSeats: event.totalSeats,
     availableSeats: event.availableSeats,
     imageUrl: event.imageUrl,
+    latitude: event.latitude,
+    longitude: event.longitude,
     createdAt: event.createdAt,
     updatedAt: event.updatedAt,
   };
@@ -73,6 +77,8 @@ export class EventService {
       totalSeats: input.totalSeats,
       availableSeats: input.totalSeats,
       imageUrl: input.imageUrl,
+      latitude: input.latitude,
+      longitude: input.longitude,
     });
 
     return serializeEvent(created);
@@ -153,6 +159,8 @@ export class EventService {
           ? { ticketPrice: toDecimal(input.ticketPrice).toDecimalPlaces(2) }
           : {}),
         ...(input.imageUrl !== undefined ? { imageUrl: input.imageUrl ?? null } : {}),
+        ...(input.latitude !== undefined ? { latitude: input.latitude } : {}),
+        ...(input.longitude !== undefined ? { longitude: input.longitude } : {}),
       };
 
       if (input.totalSeats !== undefined) {

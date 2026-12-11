@@ -44,6 +44,8 @@ async function main() {
       ticketPrice: '149.00',
       totalSeats: 120,
       availableSeats: 120,
+      latitude: 37.7836,
+      longitude: -122.4041,
       imageUrl:
         'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80',
     },
@@ -58,6 +60,8 @@ async function main() {
       ticketPrice: '79.50',
       totalSeats: 80,
       availableSeats: 80,
+      latitude: 38.8781,
+      longitude: -77.0228,
       imageUrl:
         'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=80',
     },
@@ -72,6 +76,8 @@ async function main() {
       ticketPrice: '45.00',
       totalSeats: 60,
       availableSeats: 60,
+      latitude: 51.5073,
+      longitude: -0.1009,
       imageUrl:
         'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80',
     },
@@ -86,6 +92,8 @@ async function main() {
       ticketPrice: '199.00',
       totalSeats: 35,
       availableSeats: 35,
+      latitude: 47.6027,
+      longitude: -122.3361,
       imageUrl:
         'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1200&q=80',
     },
@@ -94,7 +102,10 @@ async function main() {
   for (const evt of sampleEvents) {
     await prisma.event.upsert({
       where: { eventCode: evt.eventCode },
-      update: {},
+      update: {
+        latitude: evt.latitude,
+        longitude: evt.longitude,
+      },
       create: evt,
     });
   }

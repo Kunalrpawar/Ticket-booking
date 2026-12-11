@@ -42,6 +42,8 @@ model Event {
   totalSeats     Int       @map("total_seats")
   availableSeats Int       @map("available_seats")
   imageUrl       String?   @map("image_url")
+  latitude       Float?
+  longitude      Float?
   deletedAt      DateTime? @map("deleted_at") @db.Timestamptz(6)
   createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)

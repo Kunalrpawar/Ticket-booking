@@ -54,7 +54,7 @@ export function MyBookingsPage() {
   const items = bookingsQuery.data?.items ?? [];
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">My Bookings</h1>
@@ -64,7 +64,7 @@ export function MyBookingsPage() {
         </div>
         <Link
           to="/"
-          className="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="inline-flex items-center justify-center rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-sky-700"
         >
           Browse Events
         </Link>
@@ -86,8 +86,8 @@ export function MyBookingsPage() {
             onClick={() => setTab(item.id)}
             className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
               tab === item.id
-                ? 'bg-indigo-600 text-white'
-                : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
+                ? 'bg-sky-600 text-white shadow-lg shadow-sky-200'
+                : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900'
             }`}
           >
             {item.label}
@@ -100,11 +100,11 @@ export function MyBookingsPage() {
           Array.from({ length: 3 }).map((_, idx) => (
             <div
               key={idx}
-              className="h-36 rounded-2xl border border-slate-200 bg-white p-6 animate-pulse"
+              className="h-36 animate-pulse rounded-2xl border border-slate-200 bg-white p-6"
             />
           ))
         ) : bookingsQuery.isError ? (
-          <div className="rounded-2xl border border-rose-200 bg-rose-50 p-8 text-center">
+          <div className="rounded-2xl border border-rose-400/20 bg-rose-500/[0.08] p-8 text-center">
             <AlertCircle className="mx-auto h-10 w-10 text-rose-500" />
             <p className="mt-3 text-sm font-semibold text-rose-900">
               Could not load your bookings.
@@ -112,13 +112,13 @@ export function MyBookingsPage() {
             <button
               type="button"
               onClick={() => bookingsQuery.refetch()}
-              className="mt-4 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white"
+              className="mt-4 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700"
             >
               Retry
             </button>
           </div>
         ) : items.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
+          <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center">
             <Ticket className="mx-auto h-10 w-10 text-slate-400" />
             <h2 className="mt-3 text-base font-bold text-slate-900">No bookings in this view</h2>
             <p className="mt-1 text-sm text-slate-500">
@@ -126,7 +126,7 @@ export function MyBookingsPage() {
             </p>
             <Link
               to="/"
-              className="mt-5 inline-flex rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="mt-5 inline-flex rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-700"
             >
               Explore Events
             </Link>
@@ -139,7 +139,7 @@ export function MyBookingsPage() {
             return (
               <div
                 key={booking.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm transition-shadow hover:shadow-md"
+                className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-sky-200 hover:shadow-lg sm:p-6"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                   <div className="space-y-1.5">
@@ -153,7 +153,7 @@ export function MyBookingsPage() {
                       >
                         {booking.status}
                       </span>
-                      <span className="text-xs font-mono text-slate-400">
+                      <span className="text-xs font-mono text-slate-500">
                         Ref: {booking.id.slice(0, 8).toUpperCase()}
                       </span>
                       {eventStarted && booking.status === 'CONFIRMED' && (
@@ -165,18 +165,18 @@ export function MyBookingsPage() {
 
                     <Link
                       to={`/events/${booking.event.id}`}
-                      className="block text-lg font-bold text-slate-900 hover:text-indigo-600 transition-colors"
+                      className="block text-lg font-bold text-slate-900 transition-colors hover:text-sky-700"
                     >
                       {booking.event.name}
                     </Link>
 
                     <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-600 pt-1">
                       <span className="inline-flex items-center gap-1.5">
-                        <Calendar className="h-3.5 w-3.5 text-slate-400" />
+                        <Calendar className="h-3.5 w-3.5 text-sky-600" />
                         {formatEventDate(booking.event.startsAt)}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-slate-400" />
+                        <MapPin className="h-3.5 w-3.5 text-sky-600" />
                         {booking.event.venue}
                       </span>
                     </div>
@@ -200,7 +200,7 @@ export function MyBookingsPage() {
                       <button
                         type="button"
                         onClick={() => setBookingToCancel(booking)}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition-colors"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100"
                       >
                         <XCircle className="h-3.5 w-3.5" />
                         Cancel Booking

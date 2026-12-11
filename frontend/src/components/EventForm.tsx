@@ -17,6 +17,22 @@ export const eventFormSchema = z.object({
   ticketPrice: z.coerce.number().min(0, 'Ticket price cannot be negative').max(1000000),
   totalSeats: z.coerce.number().int('Must be a whole number').min(1, 'At least 1 seat required'),
   imageUrl: z.string().trim().url('Must be a valid URL').optional().or(z.literal('')),
+  latitude: z.string().trim().refine(
+    (value) => !value || (Number.isFinite(Number(value)) && Number(value) >= -90 && Number(value) <= 90),
+    'Latitude must be between -90 and 90',
+  ),
+  longitude: z.string().trim().refine(
+    (value) => !value || (Number.isFinite(Number(value)) && Number(value) >= -180 && Number(value) <= 180),
+    'Longitude must be between -180 and 180',
+  ),
+}).superRefine((values, ctx) => {
+  if (Boolean(values.latitude) !== Boolean(values.longitude)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['latitude'],
+      message: 'Enter both coordinates to show the event on the map',
+    });
+  }
 });
 
 export type EventFormValues = z.infer<typeof eventFormSchema>;
@@ -57,6 +73,8 @@ export function EventForm({
       ticketPrice: 49,
       totalSeats: 100,
       imageUrl: '',
+      latitude: '',
+      longitude: '',
       ...defaultValues,
     },
   });
@@ -78,7 +96,7 @@ export function EventForm({
             type="text"
             placeholder="EVT-2027-01"
             {...register('eventCode')}
-            className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm uppercase text-slate-900 focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
           />
           {errors.eventCode && (
             <p className="mt-1 text-xs text-rose-600">{errors.eventCode.message}</p>
@@ -89,7 +107,7 @@ export function EventForm({
           <label className="block text-sm font-semibold text-slate-700">Category</label>
           <select
             {...register('category')}
-            className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
           >
             {CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
@@ -108,7 +126,7 @@ export function EventForm({
             type="text"
             placeholder="Global Systems Engineering Summit"
             {...register('name')}
-            className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
           />
           {errors.name && <p className="mt-1 text-xs text-rose-600">{errors.name.message}</p>}
         </div>
@@ -119,7 +137,7 @@ export function EventForm({
             rows={4}
             placeholder="Describe what attendees can expect..."
             {...register('description')}
-            className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
           />
           {errors.description && (
             <p className="mt-1 text-xs text-rose-600">{errors.description.message}</p>
@@ -132,17 +150,49 @@ export function EventForm({
             type="text"
             placeholder="Moscone West, San Francisco"
             {...register('venue')}
-            className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
           />
           {errors.venue && <p className="mt-1 text-xs text-rose-600">{errors.venue.message}</p>}
         </div>
+
+        <div>
+          <label className="block text-sm font-semibold text-slate-700">Latitude <span className="font-normal text-slate-400">(optional)</span></label>
+          <input
+            type="number"
+            step="any"
+            min="-90"
+            max="90"
+            placeholder="37.7836"
+            {...register('latitude')}
+            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
+          />
+          {errors.latitude && <p className="mt-1 text-xs text-rose-600">{errors.latitude.message}</p>}
+        </div>
+
+        <div>
+          <label className="block text-sm font-semibold text-slate-700">Longitude <span className="font-normal text-slate-400">(optional)</span></label>
+          <input
+            type="number"
+            step="any"
+            min="-180"
+            max="180"
+            placeholder="-122.4041"
+            {...register('longitude')}
+            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
+          />
+          {errors.longitude && <p className="mt-1 text-xs text-rose-600">{errors.longitude.message}</p>}
+        </div>
+
+        <p className="sm:col-span-2 -mt-4 text-xs text-slate-500">
+          Enter both coordinates in decimal degrees to place a pin on the event map.
+        </p>
 
         <div>
           <label className="block text-sm font-semibold text-slate-700">Start Date &amp; Time</label>
           <input
             type="datetime-local"
             {...register('startsAtLocal')}
-            className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
           />
           {errors.startsAtLocal && (
             <p className="mt-1 text-xs text-rose-600">{errors.startsAtLocal.message}</p>
@@ -156,7 +206,7 @@ export function EventForm({
             step="0.01"
             min="0"
             {...register('ticketPrice')}
-            className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
           />
           {errors.ticketPrice && (
             <p className="mt-1 text-xs text-rose-600">{errors.ticketPrice.message}</p>
@@ -170,7 +220,7 @@ export function EventForm({
             step="1"
             min="1"
             {...register('totalSeats')}
-            className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
           />
           {errors.totalSeats && (
             <p className="mt-1 text-xs text-rose-600">{errors.totalSeats.message}</p>
@@ -185,7 +235,7 @@ export function EventForm({
             type="url"
             placeholder="https://images.unsplash.com/..."
             {...register('imageUrl')}
-            className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
           />
           {errors.imageUrl && (
             <p className="mt-1 text-xs text-rose-600">{errors.imageUrl.message}</p>
@@ -198,18 +248,18 @@ export function EventForm({
         </div>
       </div>
 
-      <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
+      <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-5">
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={isSubmitting}
-          className="rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
+          className="rounded-xl bg-sky-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-sky-200 transition hover:bg-sky-700 disabled:opacity-50"
         >
           {isSubmitting ? 'Saving...' : submitLabel}
         </button>

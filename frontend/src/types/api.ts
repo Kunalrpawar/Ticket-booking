@@ -21,6 +21,8 @@ export interface EventItem {
   totalSeats: number;
   availableSeats: number;
   imageUrl: string | null;
+  latitude: number | null;
+  longitude: number | null;
   createdAt: string;
   updatedAt: string;
 }

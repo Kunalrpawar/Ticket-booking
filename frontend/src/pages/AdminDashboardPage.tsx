@@ -89,7 +89,7 @@ export function AdminDashboardPage() {
         </div>
         <Link
           to="/admin/events/new"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-sky-700"
         >
           <CalendarPlus className="h-4 w-4" />
           Create Event
@@ -98,19 +98,19 @@ export function AdminDashboardPage() {
 
       {/* Summary Stats */}
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
             Active Events
           </p>
           <p className="mt-2 text-3xl font-extrabold text-slate-900">{events.length}</p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
             Total Capacity
           </p>
           <p className="mt-2 text-3xl font-extrabold text-slate-900">{totalSeatsCount}</p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="rounded-2xl border border-sky-100 bg-sky-50 p-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
             Committed Tickets
           </p>
@@ -119,10 +119,10 @@ export function AdminDashboardPage() {
       </div>
 
       {/* Events Table */}
-      <div className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="mt-8 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-            <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <thead className="bg-slate-50 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
               <tr>
                 <th className="px-5 py-3.5">Event</th>
                 <th className="px-5 py-3.5">Date</th>
@@ -146,7 +146,7 @@ export function AdminDashboardPage() {
                 </tr>
               ) : (
                 events.map((evt) => (
-                  <tr key={evt.id} className="hover:bg-slate-50/70">
+                  <tr key={evt.id} className="transition-colors hover:bg-slate-50">
                     <td className="px-5 py-4">
                       <p className="text-xs font-semibold text-indigo-600">{evt.eventCode}</p>
                       <p className="font-bold text-slate-900">{evt.name}</p>
@@ -217,11 +217,11 @@ export function AdminDashboardPage() {
       {/* Add Seats Modal */}
       {addSeatsTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl shadow-sky-900/20">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-slate-900">Add Seats</h3>
               <button
@@ -245,7 +245,7 @@ export function AdminDashboardPage() {
                 min={1}
                 value={additionalSeats}
                 onChange={(e) => setAdditionalSeats(Math.max(1, Number(e.target.value) || 1))}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900"
               />
             </div>
             <div className="mt-6 flex justify-end gap-3">
@@ -262,7 +262,7 @@ export function AdminDashboardPage() {
                 onClick={() =>
                   addSeatsMutation.mutate({ id: addSeatsTarget.id, seats: additionalSeats })
                 }
-                className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+                className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
               >
                 {addSeatsMutation.isPending ? 'Adding...' : `Add ${additionalSeats} Seats`}
               </button>
@@ -274,11 +274,11 @@ export function AdminDashboardPage() {
       {/* Inspect Event Bookings Modal */}
       {inspectEventId && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl bg-white shadow-xl overflow-hidden">
+          <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-sky-900/20">
             <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
               <div className="flex items-center gap-2">
                 <Users className="h-5 w-5 text-indigo-600" />
@@ -298,7 +298,7 @@ export function AdminDashboardPage() {
                 <p className="text-sm text-slate-500">Loading booking details...</p>
               ) : eventBookingsQuery.data ? (
                 <div className="space-y-5">
-                  <div className="grid grid-cols-3 gap-3 rounded-xl bg-slate-50 p-4 text-center">
+                  <div className="grid grid-cols-3 gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-center">
                     <div>
                       <p className="text-xs text-slate-500">Confirmed Tickets</p>
                       <p className="text-xl font-bold text-slate-900">
@@ -324,7 +324,7 @@ export function AdminDashboardPage() {
                       No bookings recorded for this event yet.
                     </p>
                   ) : (
-                    <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl">
+                    <div className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200">
                       {eventBookingsQuery.data.bookings.map((b) => (
                         <div key={b.id} className="flex items-center justify-between px-4 py-3 text-sm">
                           <div>

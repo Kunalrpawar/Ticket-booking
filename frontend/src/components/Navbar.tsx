@@ -8,22 +8,22 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+    `px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
       isActive
-        ? 'bg-indigo-50 text-indigo-700'
-        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+        ? 'bg-sky-50 text-sky-800 ring-1 ring-sky-100'
+        : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
     }`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm group-hover:bg-indigo-700 transition-colors">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 text-white shadow-md shadow-blue-200/70 transition-transform group-hover:scale-105">
               <Ticket className="h-5 w-5" />
             </div>
             <span className="text-lg font-bold tracking-tight text-slate-900">
-              Event<span className="text-indigo-600">Pulse</span>
+              Event<span className="text-sky-600">Pulse</span>
             </span>
           </Link>
 
@@ -53,10 +53,10 @@ export function Navbar() {
             {user ? (
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
-                  <UserIcon className="h-4 w-4 text-slate-500" />
-                  <span className="text-sm font-medium text-slate-800">{user.name}</span>
+                  <UserIcon className="h-4 w-4 text-sky-600" />
+                  <span className="text-sm font-medium text-slate-700">{user.name}</span>
                   {user.role === 'ADMIN' && (
-                    <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
+                    <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[11px] font-semibold text-sky-800">
                       ADMIN
                     </span>
                   )}
@@ -64,7 +64,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={logout}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
                 >
                   <LogOut className="h-4 w-4" />
                   Logout
@@ -74,13 +74,13 @@ export function Navbar() {
               <>
                 <Link
                   to="/login"
-                  className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 transition-colors"
+                  className="rounded-xl px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
                 >
                   Log in
                 </Link>
                 <Link
                   to="/register"
-                  className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 transition-colors"
+                  className="rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-sky-200/70 transition-colors hover:bg-sky-700"
                 >
                   Get Started
                 </Link>
@@ -90,7 +90,7 @@ export function Navbar() {
 
           <button
             type="button"
-            className="md:hidden rounded-lg p-2 text-slate-600 hover:bg-slate-100"
+            className="rounded-xl p-2 text-slate-600 transition-colors hover:bg-slate-100 md:hidden"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
           >
@@ -100,7 +100,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2">
+        <div className="space-y-2 border-t border-slate-200 bg-white px-4 py-3 md:hidden">
           <NavLink to="/" end className={linkClass} onClick={() => setMobileOpen(false)}>
             Explore Events
           </NavLink>
@@ -118,7 +118,7 @@ export function Navbar() {
               Admin Dashboard
             </NavLink>
           )}
-          <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
+          <div className="flex flex-col gap-2 border-t border-slate-200 pt-2">
             {user ? (
               <button
                 type="button"
@@ -126,7 +126,7 @@ export function Navbar() {
                   setMobileOpen(false);
                   logout();
                 }}
-                className="w-full text-left rounded-lg px-3 py-2 text-sm font-medium text-rose-600 hover:bg-rose-50"
+                className="w-full rounded-xl px-3 py-2 text-left text-sm font-medium text-rose-700 transition-colors hover:bg-rose-50"
               >
                 Logout ({user.name})
               </button>
@@ -135,14 +135,14 @@ export function Navbar() {
                 <Link
                   to="/login"
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                  className="rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50"
                 >
                   Log in
                 </Link>
                 <Link
                   to="/register"
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-lg bg-indigo-600 px-3 py-2 text-center text-sm font-semibold text-white"
+                  className="rounded-xl bg-sky-600 px-3 py-2 text-center text-sm font-semibold text-white"
                 >
                   Create Account
                 </Link>

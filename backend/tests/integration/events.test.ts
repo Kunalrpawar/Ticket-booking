@@ -53,6 +53,8 @@ describe('Event Management & Search API', () => {
           startsAt: futureIso(10),
           ticketPrice: 129.99,
           totalSeats: 100,
+          latitude: 37.7836,
+          longitude: -122.4041,
         });
 
       expect(res.status).toBe(201);
@@ -63,7 +65,50 @@ describe('Event Management & Search API', () => {
         totalSeats: 100,
         availableSeats: 100,
         ticketPrice: '129.99',
+        latitude: 37.7836,
+        longitude: -122.4041,
       });
+    });
+
+    it('requires latitude and longitude to be supplied together', async () => {
+      const res = await request(app)
+        .post('/api/events')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({
+          eventCode: 'EVT-ONE-COORD',
+          name: 'Incomplete Location',
+          description: 'Coordinates must come as a pair',
+          venue: 'Grand Hall',
+          category: 'Music',
+          startsAt: futureIso(10),
+          ticketPrice: 50,
+          totalSeats: 30,
+          latitude: 40.7,
+        });
+
+      expect(res.status).toBe(400);
+      expect(res.body.error.code).toBe('VALIDATION_ERROR');
+    });
+
+    it('rejects coordinates outside geographic bounds', async () => {
+      const res = await request(app)
+        .post('/api/events')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({
+          eventCode: 'EVT-OUT-COORD',
+          name: 'Invalid Location',
+          description: 'Coordinates must be within the world',
+          venue: 'Grand Hall',
+          category: 'Music',
+          startsAt: futureIso(10),
+          ticketPrice: 50,
+          totalSeats: 30,
+          latitude: 91,
+          longitude: 0,
+        });
+
+      expect(res.status).toBe(400);
+      expect(res.body.error.code).toBe('VALIDATION_ERROR');
     });
 
     it('rejects duplicate event code with 409', async () => {
@@ -187,6 +232,22 @@ describe('Event Management & Search API', () => {
       expect(okRes.body.data.event.name).toBe('Updated Name');
       expect(okRes.body.data.event.totalSeats).toBe(25);
       expect(okRes.body.data.event.availableSeats).toBe(17);
+
+      const locationRes = await request(app)
+        .put(`/api/events/${evt1.id}`)
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ latitude: 40.7128, longitude: -74.006 });
+      expect(locationRes.status).toBe(200);
+      expect(locationRes.body.data.event).toMatchObject({
+        latitude: 40.7128,
+        longitude: -74.006,
+      });
+
+      const partialLocationRes = await request(app)
+        .put(`/api/events/${evt1.id}`)
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ latitude: 40.7128 });
+      expect(partialLocationRes.status).toBe(400);
 
       const dupCodeRes = await request(app)
         .put(`/api/events/${evt1.id}`)

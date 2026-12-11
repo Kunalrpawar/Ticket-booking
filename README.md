@@ -11,7 +11,7 @@ EventPulse enables users to discover upcoming events, search and filter by keywo
 ## 2. Key Features
 
 - **Authentication & RBAC**: Registration, login, `bcrypt` password hashing, JWT Bearer authentication, `USER` and `ADMIN` roles, and ownership enforcement (`403 Forbidden` on IDOR attempts).
-- **Event Management & Server-Side Discovery**: Paginated upcoming events by default, server-side search across name/venue/category/code, date & price range filters, sorting, atomic seat expansion (`add-seats`), and hard/soft deletion policy.
+- **Event Management & Server-Side Discovery**: Paginated upcoming events by default, server-side search across name/venue/category/code, date & price range filters, sorting, atomic seat expansion (`add-seats`), hard/soft deletion policy, and admin-entered event coordinates shown on an interactive Leaflet map.
 - **Concurrency-Safe Booking Engine**: Atomic PostgreSQL conditional `UPDATE` inside ACID transactions (`available_seats >= requested_tickets AND starts_at > CURRENT_TIMESTAMP`) with `Decimal` price snapshots and automatic rollback on failure.
 - **Idempotent Cancellation Engine**: Atomic conditional status transition (`CONFIRMED -> CANCELLED`) and single-restoration seat update (`LEAST(total_seats, available_seats + tickets)`), enforcing owner-only cancellation before event start.
 - **Modern React SPA**: 9 responsive pages with TanStack Query, React Hook Form + Zod validation, loading skeletons, confirmation modals, toast feedback, and route-level code splitting.
@@ -23,7 +23,7 @@ EventPulse enables users to discover upcoming events, search and filter by keywo
 | :--- | :--- |
 | **Backend** | Node.js 20, TypeScript (strict), Express, Prisma ORM, Zod, JWT (`jsonwebtoken`), `bcrypt`, Helmet, CORS, `express-rate-limit`, Swagger UI |
 | **Database** | PostgreSQL 16 (`DECIMAL(10,2)` money, `TIMESTAMPTZ` UTC timestamps, `CHECK` constraints, targeted indexes) |
-| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, React Router v7, TanStack Query v5, React Hook Form, Zod, Lucide React |
+| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, React Router v7, TanStack Query v5, React Hook Form, Zod, React Leaflet, Lucide React |
 | **Testing** | Vitest, Supertest, real PostgreSQL test database, Playwright (Chromium E2E) |
 | **DevOps** | Docker, Docker Compose, GitHub Actions CI, ESLint, Prettier |
 
@@ -81,6 +81,8 @@ erDiagram
         int total_seats
         int available_seats
         string image_url
+        float latitude
+        float longitude
         timestamptz deleted_at
     }
 
@@ -155,6 +157,9 @@ Copy `.env.example` to `.env` (and `backend/.env` / `frontend/.env` as needed):
 | `JWT_EXPIRES_IN` | JWT token lifetime | `1d` |
 | `ADMIN_NAME` / `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Initial seeded admin credentials | `admin@eventpulse.local` / `AdminPassword123!` |
 | `VITE_API_URL` | Frontend API base URL | `http://localhost:4000/api` |
+| `VITE_MAPTILER_API_KEY` | MapTiler raster map tiles for Leaflet | Set in `frontend/.env` |
+
+Set `VITE_MAPTILER_API_KEY` in the ignored `frontend/.env` file. Vite exposes `VITE_` variables to browsers, so restrict the MapTiler key to your allowed domains and never commit the local environment file.
 
 ## 10. Database Migration Commands
 
@@ -250,6 +255,8 @@ All test suites run against real PostgreSQL 16 (`event_booking_test` for backend
 - Detailed markdown specification: [docs/api-contract.md](./docs/api-contract.md)
 
 ## 18. Screenshots
+
+The Explore Events, Event Details, and Mobile Explore screenshots below reflect the current light-blue UI. Booking and admin screenshots remain as prior references.
 
 | Explore Events | Event Details |
 | :---: | :---: |

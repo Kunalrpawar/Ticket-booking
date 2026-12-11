@@ -33,6 +33,8 @@ export function EditEventPage() {
         ticketPrice: values.ticketPrice,
         totalSeats: values.totalSeats,
         imageUrl: values.imageUrl || undefined,
+        latitude: values.latitude === '' ? null : Number(values.latitude),
+        longitude: values.longitude === '' ? null : Number(values.longitude),
       }),
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['admin-events'] });
@@ -96,6 +98,8 @@ export function EditEventPage() {
               ticketPrice: Number.parseFloat(event.ticketPrice),
               totalSeats: event.totalSeats,
               imageUrl: event.imageUrl ?? '',
+              latitude: event.latitude?.toString() ?? '',
+              longitude: event.longitude?.toString() ?? '',
             }}
             submitLabel="Save Changes"
             isSubmitting={updateMutation.isPending}

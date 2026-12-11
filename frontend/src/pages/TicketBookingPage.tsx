@@ -15,6 +15,7 @@ import { useToast } from '../context/ToastContext';
 import { ApiClientError } from '../services/apiClient';
 import { bookingsApi } from '../services/bookingsApi';
 import { eventsApi } from '../services/eventsApi';
+import { WorldMapCard } from '../components/WorldMapCard';
 import { BookingItem } from '../types/api';
 import { formatCurrency, formatEventDate, isPastDate } from '../utils/format';
 
@@ -84,51 +85,60 @@ export function TicketBookingPage() {
 
   if (confirmedBooking) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
-        <div className="rounded-3xl border border-emerald-200 bg-white p-8 shadow-sm text-center animate-fade-in-up">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+        <div className="animate-fade-in-up rounded-[2rem] border border-emerald-200 bg-white p-6 text-center shadow-xl shadow-sky-900/10 sm:p-9">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200">
             <CheckCircle2 className="h-8 w-8" />
           </div>
-          <h1 className="mt-4 text-2xl font-extrabold text-slate-900">Booking Confirmed!</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-700">You&apos;re on the list</p>
+          <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-900">Booking confirmed</h1>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
             Your seats are reserved. Keep your booking reference below for check-in.
           </p>
 
-          <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-left space-y-3 text-sm">
-            <div className="flex justify-between">
-              <span className="text-slate-500">Booking Reference</span>
-              <span className="font-mono font-semibold text-slate-900">{confirmedBooking.id}</span>
+          <div className="relative mt-8 space-y-3 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-5 text-left text-sm before:absolute before:-left-3 before:top-1/2 before:h-6 before:w-6 before:-translate-y-1/2 before:rounded-full before:bg-white after:absolute after:-right-3 after:top-1/2 after:h-6 after:w-6 after:-translate-y-1/2 after:rounded-full after:bg-white sm:p-6">
+            <div className="mb-4 border-b border-dashed border-slate-300 pb-4">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-sky-700">Event pass</p>
+              <p className="mt-1 text-lg font-bold text-slate-900">{confirmedBooking.event.name}</p>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500">Event</span>
-              <span className="font-semibold text-slate-900">{confirmedBooking.event.name}</span>
+              <span className="text-slate-500">Booking reference</span>
+              <span className="font-mono text-xs font-semibold text-slate-700 sm:text-sm">{confirmedBooking.id}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-500">Tickets</span>
               <span className="font-semibold text-slate-900">{confirmedBooking.tickets}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500">Unit Price</span>
+              <span className="text-slate-500">Price per ticket</span>
               <span className="font-semibold text-slate-900">
                 {formatCurrency(confirmedBooking.unitPriceAtBooking)}
               </span>
             </div>
-            <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-bold text-slate-900">
-              <span>Total Paid</span>
+            <div className="flex justify-between border-t border-slate-200 pt-4 text-base font-bold text-slate-900">
+              <span>Total</span>
               <span>{formatCurrency(confirmedBooking.totalPrice)}</span>
             </div>
+          </div>
+
+          <div className="mt-5 text-left">
+            <WorldMapCard
+              venue={confirmedBooking.event.venue}
+              latitude={confirmedBooking.event.latitude}
+              longitude={confirmedBooking.event.longitude}
+            />
           </div>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               to="/my-bookings"
-              className="w-full sm:w-auto rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="w-full rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-blue-500 sm:w-auto"
             >
               View My Bookings
             </Link>
             <Link
               to="/"
-              className="w-full sm:w-auto rounded-xl border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="w-full rounded-xl border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 sm:w-auto"
             >
               Explore More Events
             </Link>
@@ -155,29 +165,29 @@ export function TicketBookingPage() {
         Back to event details
       </Link>
 
-      <div className="mt-5 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+      <div className="mt-5 rounded-[2rem] border border-slate-200 bg-white p-6 shadow-xl shadow-sky-900/10 sm:p-8">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-50 text-sky-700 ring-1 ring-sky-100">
             <Ticket className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-xl font-extrabold text-slate-900">Complete Your Reservation</h1>
-            <p className="text-xs text-slate-500">Atomic seat lock guarantees zero overselling</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-sky-700">One last step</p>
+            <h1 className="mt-1 text-xl font-extrabold text-slate-900">Complete your booking</h1>
           </div>
         </div>
 
         <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-sky-700">
             {event.eventCode}
           </p>
-          <h2 className="mt-1 text-lg font-bold text-slate-900">{event.name}</h2>
+          <h2 className="mt-2 text-xl font-bold text-slate-900">{event.name}</h2>
           <div className="mt-3 flex flex-col sm:flex-row sm:items-center gap-3 text-xs text-slate-600">
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-4 w-4 text-slate-400" />
               {formatEventDate(event.startsAt)}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-4 w-4 text-slate-400" />
+              <MapPin className="h-4 w-4 text-sky-600" />
               {event.venue}
             </span>
           </div>
@@ -192,21 +202,21 @@ export function TicketBookingPage() {
           </div>
         )}
 
-        <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-6">
+        <div className="mt-6 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm font-semibold text-slate-900">Select Ticket Quantity</p>
-            <p className="text-xs text-slate-500">
+            <p className="text-sm font-semibold text-slate-900">Choose your tickets</p>
+            <p className="mt-1 text-xs text-slate-400">
               {soldOut ? 'Sold out' : `${event.availableSeats} seats remaining`}
             </p>
           </div>
 
-          <div className="flex items-center gap-2 rounded-xl border border-slate-300 px-3 py-1.5 self-start">
+          <div className="flex items-center gap-2 self-start rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5">
             <button
               type="button"
               aria-label="Decrease ticket count"
               disabled={disabled || safeTickets <= 1}
               onClick={() => setTickets((t) => Math.max(1, t - 1))}
-              className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-40"
+              className="rounded-lg p-1.5 text-slate-600 transition hover:bg-white disabled:opacity-40"
             >
               <Minus className="h-4 w-4" />
             </button>
@@ -218,7 +228,7 @@ export function TicketBookingPage() {
               aria-label="Increase ticket count"
               disabled={disabled || safeTickets >= maxSelectable}
               onClick={() => setTickets((t) => Math.min(maxSelectable, t + 1))}
-              className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-40"
+              className="rounded-lg p-1.5 text-slate-600 transition hover:bg-white disabled:opacity-40"
             >
               <Plus className="h-4 w-4" />
             </button>
@@ -234,7 +244,7 @@ export function TicketBookingPage() {
             <span>Quantity</span>
             <span>{safeTickets}</span>
           </div>
-          <div className="flex justify-between border-t border-slate-200 pt-3 text-lg font-extrabold text-slate-900">
+          <div className="flex justify-between border-t border-slate-200 pt-4 text-lg font-extrabold text-slate-900">
             <span>Total Due</span>
             <span>{formatCurrency(total)}</span>
           </div>
@@ -244,7 +254,7 @@ export function TicketBookingPage() {
           type="button"
           disabled={disabled}
           onClick={() => bookMutation.mutate(safeTickets)}
-          className="mt-8 w-full rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300 transition-colors"
+          className="mt-8 w-full rounded-xl bg-sky-600 py-3.5 text-sm font-bold text-white shadow-lg shadow-sky-200 transition-colors hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-slate-300"
         >
           {bookMutation.isPending
             ? 'Confirming Reservation...'

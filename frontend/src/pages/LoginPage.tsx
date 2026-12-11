@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { z } from 'zod';
 import { Lock, Mail, Ticket } from 'lucide-react';
+import { AuthShell } from '../components/AuthShell';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { ApiClientError } from '../services/apiClient';
@@ -50,13 +51,16 @@ export function LoginPage() {
   }
 
   return (
-    <div className="mx-auto flex max-w-md flex-col justify-center px-4 py-14 sm:px-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <AuthShell
+      headline="The best stories happen out there."
+      description="Keep every plan, pass, and upcoming night together. Your next live experience is closer than you think."
+    >
+      <div className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-[0_18px_50px_-35px_rgba(35,85,125,0.3)] sm:p-9">
         <div className="flex flex-col items-center text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-sm">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-600 text-white shadow-md shadow-sky-200">
             <Ticket className="h-6 w-6" />
           </div>
-          <h1 className="mt-4 text-2xl font-extrabold text-slate-900">Sign in to EventPulse</h1>
+          <h1 className="mt-4 text-2xl font-extrabold text-slate-900">Welcome back</h1>
           <p className="mt-1 text-sm text-slate-500">
             Access your tickets, booking history, and instant reservations
           </p>
@@ -84,7 +88,7 @@ export function LoginPage() {
                 autoComplete="email"
                 placeholder="you@example.com"
                 {...register('email')}
-                className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-3.5 text-sm text-slate-900 transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
               />
             </div>
             {errors.email && <p className="mt-1 text-xs text-rose-600">{errors.email.message}</p>}
@@ -102,7 +106,7 @@ export function LoginPage() {
                 autoComplete="current-password"
                 placeholder="••••••••"
                 {...register('password')}
-                className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-3.5 text-sm text-slate-900 transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
               />
             </div>
             {errors.password && (
@@ -113,19 +117,19 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50 transition-colors"
+            className="w-full rounded-xl bg-sky-600 py-3 text-sm font-bold text-white shadow-md shadow-sky-200 transition-colors hover:bg-sky-700 disabled:opacity-50"
           >
             {isSubmitting ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-600">
+        <p className="mt-6 text-center text-sm text-slate-400">
           Don&apos;t have an account?{' '}
-          <Link to="/register" className="font-semibold text-indigo-600 hover:text-indigo-700">
+          <Link to="/register" className="font-semibold text-sky-700 hover:text-sky-800">
             Create one
           </Link>
         </p>
       </div>
-    </div>
+    </AuthShell>
   );
 }

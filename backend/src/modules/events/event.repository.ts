@@ -29,6 +29,8 @@ export class EventRepository {
         total_seats AS "totalSeats",
         available_seats AS "availableSeats",
         image_url AS "imageUrl",
+        latitude,
+        longitude,
         deleted_at AS "deletedAt",
         created_at AS "createdAt",
         updated_at AS "updatedAt"
@@ -56,6 +58,8 @@ export class EventRepository {
       totalSeats: number;
       availableSeats: number;
       imageUrl?: string;
+      latitude?: number | null;
+      longitude?: number | null;
     },
     tx?: Prisma.TransactionClient,
   ): Promise<Event> {
@@ -100,6 +104,8 @@ export class EventRepository {
         total_seats AS "totalSeats",
         available_seats AS "availableSeats",
         image_url AS "imageUrl",
+        latitude,
+        longitude,
         deleted_at AS "deletedAt",
         created_at AS "createdAt",
         updated_at AS "updatedAt"

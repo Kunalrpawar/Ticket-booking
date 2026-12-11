@@ -4,7 +4,7 @@ export const eventIdParamSchema = z.object({
   id: z.string().uuid('Invalid event ID format'),
 });
 
-export const createEventSchema = z.object({
+const eventFields = {
   eventCode: z
     .string()
     .trim()
@@ -34,12 +34,42 @@ export const createEventSchema = z.object({
     .optional()
     .or(z.literal(''))
     .transform((val) => (val ? val : undefined)),
-});
+  latitude: z.number().finite().min(-90).max(90).nullable().optional(),
+  longitude: z.number().finite().min(-180).max(180).nullable().optional(),
+};
 
-export const updateEventSchema = createEventSchema
+function validateCoordinatePair(
+  data: { latitude?: number | null; longitude?: number | null },
+  ctx: z.RefinementCtx,
+) {
+  if ((data.latitude === undefined) !== (data.longitude === undefined)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['latitude'],
+      message: 'Latitude and longitude must be provided together',
+    });
+  } else if ((data.latitude === null) !== (data.longitude === null)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['latitude'],
+      message: 'Latitude and longitude must both be cleared together',
+    });
+  }
+}
+
+export const createEventSchema = z.object(eventFields).superRefine(validateCoordinatePair);
+
+export const updateEventSchema = z
+  .object(eventFields)
   .partial()
-  .refine((data) => Object.keys(data).length > 0, {
-    message: 'At least one field must be provided for update',
+  .superRefine((data, ctx) => {
+    if (Object.keys(data).length === 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'At least one field must be provided for update',
+      });
+    }
+    validateCoordinatePair(data, ctx);
   });
 
 export const addSeatsSchema = z.object({

@@ -27,6 +27,8 @@ export interface EventMutationInput {
   ticketPrice: number;
   totalSeats: number;
   imageUrl?: string;
+  latitude?: number | null;
+  longitude?: number | null;
 }
 
 function buildQuery(params: EventSearchParams): string {

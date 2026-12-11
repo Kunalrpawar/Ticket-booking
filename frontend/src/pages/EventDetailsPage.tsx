@@ -13,6 +13,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { WorldMapCard } from '../components/WorldMapCard';
 import { eventsApi } from '../services/eventsApi';
 import { formatCurrency, formatEventDate, getEventImageUrl, isPastDate } from '../utils/format';
 
@@ -81,7 +82,7 @@ export function EventDetailsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <Link
         to="/"
         className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors"
@@ -90,19 +91,19 @@ export function EventDetailsPage() {
         Back to events
       </Link>
 
-      <div className="mt-5 relative h-64 sm:h-96 overflow-hidden rounded-3xl border border-slate-200 bg-slate-900 shadow-sm">
+      <div className="relative mt-5 h-72 overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-200 shadow-xl shadow-sky-900/10 sm:h-[430px]">
         <img
           src={getEventImageUrl(event.imageUrl, event.category)}
           alt={event.name}
-          className="h-full w-full object-cover opacity-90"
+        className="h-full w-full object-cover opacity-75"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
-        <div className="absolute bottom-6 left-6 right-6 text-white">
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-transparent" />
+      <div className="absolute bottom-6 left-6 right-6 text-white sm:bottom-9 sm:left-9">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-indigo-600 px-3 py-1 text-xs font-semibold">
+          <span className="rounded-full bg-blue-600 px-3 py-1.5 text-xs font-bold">
               {event.category}
             </span>
-            <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold backdrop-blur">
+          <span className="rounded-full border border-white/15 bg-black/30 px-3 py-1.5 text-xs font-semibold backdrop-blur">
               {event.eventCode}
             </span>
             {started && (
@@ -116,11 +117,15 @@ export function EventDetailsPage() {
               </span>
             )}
           </div>
-          <h1 className="mt-3 text-2xl font-extrabold sm:text-4xl">{event.name}</h1>
+          <h1 className="mt-4 max-w-4xl text-3xl font-black tracking-tight sm:text-5xl">{event.name}</h1>
+          <p className="mt-3 flex items-center gap-2 text-sm text-slate-200/90">
+            <MapPin className="h-4 w-4 text-sky-300" />
+            {event.venue}
+          </p>
         </div>
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_390px]">
         {/* Left: Description & Key Info */}
         <div className="lg:col-span-2 space-y-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -151,19 +156,26 @@ export function EventDetailsPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6">
-            <h2 className="text-lg font-bold text-slate-900">About this event</h2>
-            <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-600">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-sky-700">The experience</p>
+            <h2 className="mt-2 text-xl font-bold text-slate-900">About this event</h2>
+            <p className="mt-4 whitespace-pre-line text-sm leading-7 text-slate-400">
               {event.description}
             </p>
           </div>
+
+          <WorldMapCard
+            venue={event.venue}
+            latitude={event.latitude}
+            longitude={event.longitude}
+          />
         </div>
 
         {/* Right: Booking Summary Card */}
         <div>
-          <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="sticky top-24 rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-sky-900/10">
             <div className="flex items-baseline justify-between">
-              <span className="text-sm font-medium text-slate-500">Ticket price</span>
+              <span className="text-sm font-medium text-slate-400">Ticket price</span>
               <span className="text-2xl font-extrabold text-slate-900">
                 {formatCurrency(event.ticketPrice)}
               </span>
@@ -176,13 +188,13 @@ export function EventDetailsPage() {
               >
                 Number of tickets
               </label>
-              <div className="mt-2 flex items-center justify-between rounded-xl border border-slate-300 px-3 py-2">
+              <div className="mt-2 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
                 <button
                   type="button"
                   aria-label="Decrease tickets"
                   disabled={bookingDisabled || safeTickets <= 1}
                   onClick={() => setTickets((t) => Math.max(1, t - 1))}
-                  className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-40"
+                  className="rounded-lg p-1.5 text-slate-600 transition hover:bg-slate-100 disabled:opacity-40"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
@@ -199,14 +211,14 @@ export function EventDetailsPage() {
                       setTickets(Math.min(Math.max(1, val), maxSelectable));
                     }
                   }}
-                  className="w-16 text-center text-base font-bold text-slate-900 focus:outline-none"
+                  className="w-16 bg-transparent text-center text-base font-bold text-slate-900 focus:outline-none"
                 />
                 <button
                   type="button"
                   aria-label="Increase tickets"
                   disabled={bookingDisabled || safeTickets >= maxSelectable}
                   onClick={() => setTickets((t) => Math.min(maxSelectable, t + 1))}
-                  className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-40"
+                  className="rounded-lg p-1.5 text-slate-600 transition hover:bg-slate-100 disabled:opacity-40"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
@@ -218,14 +230,14 @@ export function EventDetailsPage() {
               )}
             </div>
 
-            <div className="mt-6 space-y-2 border-t border-slate-100 pt-4 text-sm">
+            <div className="mt-6 space-y-2 border-t border-slate-200 pt-4 text-sm">
               <div className="flex justify-between text-slate-600">
                 <span>
                   {safeTickets} &times; {formatCurrency(event.ticketPrice)}
                 </span>
                 <span>{formatCurrency(estimatedTotal)}</span>
               </div>
-              <div className="flex justify-between text-base font-bold text-slate-900 pt-2 border-t border-slate-100">
+              <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-bold text-slate-900">
                 <span>Total</span>
                 <span>{formatCurrency(estimatedTotal)}</span>
               </div>
@@ -235,7 +247,7 @@ export function EventDetailsPage() {
               type="button"
               disabled={bookingDisabled}
               onClick={handleBookClick}
-              className="mt-6 w-full rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300 transition-colors"
+              className="mt-6 w-full rounded-xl bg-sky-600 py-3.5 text-sm font-bold text-white shadow-md shadow-sky-200 transition-colors hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-slate-300"
             >
               {soldOut
                 ? 'Sold Out'

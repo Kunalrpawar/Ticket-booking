@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
 import { z } from 'zod';
 import { Lock, Mail, Ticket, User } from 'lucide-react';
+import { AuthShell } from '../components/AuthShell';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { ApiClientError } from '../services/apiClient';
@@ -51,13 +52,16 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto flex max-w-md flex-col justify-center px-4 py-14 sm:px-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <AuthShell
+      headline="Make plans worth looking forward to."
+      description="Create your account, discover your next favorite event, and keep every ticket close at hand."
+    >
+      <div className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-[0_18px_50px_-35px_rgba(35,85,125,0.3)] sm:p-9">
         <div className="flex flex-col items-center text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-sm">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-600 text-white shadow-md shadow-sky-200">
             <Ticket className="h-6 w-6" />
           </div>
-          <h1 className="mt-4 text-2xl font-extrabold text-slate-900">Create your account</h1>
+          <h1 className="mt-4 text-2xl font-extrabold text-slate-900">Join EventPulse</h1>
           <p className="mt-1 text-sm text-slate-500">
             Join EventPulse to reserve tickets in seconds
           </p>
@@ -85,7 +89,7 @@ export function RegisterPage() {
                 autoComplete="name"
                 placeholder="Alex Rivera"
                 {...register('name')}
-                className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-3.5 text-sm text-slate-900 transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
               />
             </div>
             {errors.name && <p className="mt-1 text-xs text-rose-600">{errors.name.message}</p>}
@@ -103,7 +107,7 @@ export function RegisterPage() {
                 autoComplete="email"
                 placeholder="alex@example.com"
                 {...register('email')}
-                className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-3.5 text-sm text-slate-900 transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
               />
             </div>
             {errors.email && <p className="mt-1 text-xs text-rose-600">{errors.email.message}</p>}
@@ -121,7 +125,7 @@ export function RegisterPage() {
                 autoComplete="new-password"
                 placeholder="Min 8 chars, upper, lower, number"
                 {...register('password')}
-                className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-3.5 text-sm text-slate-900 transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
               />
             </div>
             {errors.password && (
@@ -132,19 +136,19 @@ export function RegisterPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50 transition-colors"
+            className="w-full rounded-xl bg-sky-600 py-3 text-sm font-bold text-white shadow-md shadow-sky-200 transition-colors hover:bg-sky-700 disabled:opacity-50"
           >
             {isSubmitting ? 'Creating account...' : 'Create Account'}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-600">
+        <p className="mt-6 text-center text-sm text-slate-400">
           Already registered?{' '}
-          <Link to="/login" className="font-semibold text-indigo-600 hover:text-indigo-700">
+          <Link to="/login" className="font-semibold text-sky-700 hover:text-sky-800">
             Sign in
           </Link>
         </p>
       </div>
-    </div>
+    </AuthShell>
   );
 }

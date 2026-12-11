@@ -4,9 +4,13 @@ import { Navbar } from '../components/Navbar';
 
 export function MainLayout() {
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-slate-50">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-56 right-[-12rem] h-[34rem] w-[34rem] rounded-full bg-sky-300/20 blur-[120px]"
+      />
       <Navbar />
-      <main className="flex-1">
+      <main className="relative z-10 flex-1">
         <Outlet />
       </main>
       <Footer />

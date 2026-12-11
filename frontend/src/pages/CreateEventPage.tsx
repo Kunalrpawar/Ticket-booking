@@ -25,6 +25,8 @@ export function CreateEventPage() {
         ticketPrice: values.ticketPrice,
         totalSeats: values.totalSeats,
         imageUrl: values.imageUrl || undefined,
+        latitude: values.latitude === '' ? null : Number(values.latitude),
+        longitude: values.longitude === '' ? null : Number(values.longitude),
       }),
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['admin-events'] });
