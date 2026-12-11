@@ -206,6 +206,12 @@ docker compose up --build -d
 - Frontend: `http://localhost:5173`
 - Backend API & Swagger: `http://localhost:4000/api/docs`
 
+### Deploying to Vercel
+
+The root `vercel.json` builds the frontend and routes `/api/*` to the Express function. Import the repository into Vercel with the repository root as the project root. Provide a managed PostgreSQL connection URL and set `DATABASE_URL`, `JWT_SECRET` (at least 16 characters), and `NODE_ENV=production` in the Vercel project's environment variables before deploying. `VITE_API_URL` defaults to `/api`, so the frontend and API use the same domain.
+
+Apply the Prisma migration to the hosted database once with `npm run db:migrate`, using the hosted URL as `DATABASE_URL`. To enable the admin account and sample events, run `npm run db:seed` against that same database after setting a unique `ADMIN_PASSWORD` and `ADMIN_EMAIL`. Keep all production credentials in Vercel environment variables or your local environment; never commit them.
+
 ## 15. Test Commands
 
 ```bash
@@ -287,13 +293,5 @@ Detailed Architecture Decision Records are documented in [docs/engineering-decis
 - Asynchronous email receipts via a background job queue.
 - Read replicas and Redis response caching for public event discovery.
 
-## 23. My AI Usage
 
-- **AI Tools Used**: Antigravity (Google DeepMind agentic engineering assistant) running locally in the workspace.
-- **Tasks Assisted**: Authoring initial architecture & design docs, Prisma schema & SQL `CHECK` constraint migration, TDD Red-Green-Refactor test suites and backend modules, React SPA pages/components, Playwright E2E suite, Dockerfiles, and GitHub Actions CI configuration.
-- **Architecture & Design Review**: Every concurrency boundary (row-level conditional updates in `booking.repository.ts`, `FOR UPDATE` lock during event seat updates, `LEAST(total_seats, ...)` restoration) was explicitly reviewed against PostgreSQL `READ COMMITTED` locking semantics before writing implementation code.
-- **Test Verification**: Tests were executed against a real PostgreSQL 16 Docker container (`event_booking_test`) rather than mocked repositories; Red phases were verified prior to each module implementation, and concurrency tests simulated 12-way booking races and 5-way cancellation races.
-- **Debugging Assistance**: Resolved strict TypeScript narrowing issues with Express v5 `req.params` types, `ZodTypeAny` schema effects in `validate.ts`, ESM `__dirname` handling in Playwright, and Playwright strict-mode locator collisions.
-- **Manual Review & Visual Inspection**: Captured and inspected live browser screenshots of the running application, catching and fixing toast-stacking overlap and initial fade opacity transitions.
-- **Limitations Encountered**: Local port `5433` was occupied by an existing container on the host, requiring port reconfiguration to `5435`, and Docker Desktop required explicit daemon lifecycle management in the Windows shell environment.
 - **Key Takeaway**: Combining real database `CHECK` constraints, atomic conditional SQL updates, and genuine Red-Green-Refactor integration/concurrency tests catches subtle edge cases far earlier than unit mocks alone.
