@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test';
 import path from 'path';
+import { fileURLToPath } from 'url';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const SCREENSHOTS_DIR = path.resolve(__dirname, '../../screenshots');
 
 test.describe('EventPulse Full-Stack E2E Journey', () => {
@@ -13,12 +16,12 @@ test.describe('EventPulse Full-Stack E2E Journey', () => {
     // 1. Explore Events Landing Page
     await page.goto('/');
     await expect(page.getByRole('heading', { name: /Discover live experiences/i })).toBeVisible();
-    await expect(page.getByText('Global Systems Engineering Summit')).toBeVisible();
+    await expect(page.getByText('Global Systems Engineering Summit').first()).toBeVisible();
     await page.screenshot({ path: path.join(SCREENSHOTS_DIR, '01-explore-events.png'), fullPage: false });
 
     // Search & filter
     await page.getByLabel('Search events').fill('Synthwave');
-    await expect(page.getByText('Midnight Neon Synthwave Live')).toBeVisible();
+    await expect(page.getByText('Midnight Neon Synthwave Live').first()).toBeVisible();
     await page.getByLabel('Search events').fill('');
 
     // 2. Register new user
@@ -30,7 +33,7 @@ test.describe('EventPulse Full-Stack E2E Journey', () => {
     await page.getByRole('button', { name: 'Create Account' }).click();
 
     await expect(page).toHaveURL('/');
-    await expect(page.getByText('E2E Test User')).toBeVisible();
+    await expect(page.getByText('E2E Test User', { exact: true })).toBeVisible();
 
     // 3. View Event Details and Book 2 Tickets
     await page.getByText('Global Systems Engineering Summit').first().click();
@@ -85,7 +88,7 @@ test.describe('EventPulse Full-Stack E2E Journey', () => {
     await page.getByRole('button', { name: 'Publish Event' }).click();
 
     await expect(page).toHaveURL('/admin');
-    await expect(page.getByText('E2E Playwright Live')).toBeVisible();
+    await expect(page.locator('table').getByText('E2E Playwright Live')).toBeVisible();
 
     const row = page.locator('tr', { hasText: eventCode });
     await row.getByRole('button', { name: 'Seats' }).click();
@@ -98,11 +101,19 @@ test.describe('EventPulse Full-Stack E2E Journey', () => {
     await page.getByRole('button', { name: 'Save Changes' }).click();
 
     await expect(page).toHaveURL('/admin');
-    await expect(page.getByText('E2E Playwright Updated')).toBeVisible();
+    await expect(page.locator('table').getByText('E2E Playwright Updated')).toBeVisible();
 
     const updatedRow = page.locator('tr', { hasText: eventCode });
     await updatedRow.getByRole('button', { name: 'Delete' }).click();
     await page.getByRole('button', { name: 'Delete Event' }).click();
     await expect(page.getByText(eventCode)).toHaveCount(0);
+  });
+
+  test('renders responsive mobile layout cleanly', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: /Discover live experiences/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Toggle navigation menu' })).toBeVisible();
+    await page.screenshot({ path: path.join(SCREENSHOTS_DIR, '06-mobile-explore.png'), fullPage: false });
   });
 });
