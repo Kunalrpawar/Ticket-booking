@@ -157,9 +157,8 @@ Copy `.env.example` to `.env` (and `backend/.env` / `frontend/.env` as needed):
 | `JWT_EXPIRES_IN` | JWT token lifetime | `1d` |
 | `ADMIN_NAME` / `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Initial seeded admin credentials | `admin@eventpulse.local` / `AdminPassword123!` |
 | `VITE_API_URL` | Frontend API base URL | `http://localhost:4000/api` |
-| `VITE_MAPTILER_API_KEY` | MapTiler raster map tiles for Leaflet | Set in `frontend/.env` |
 
-Set `VITE_MAPTILER_API_KEY` in the ignored `frontend/.env` file. Vite exposes `VITE_` variables to browsers, so restrict the MapTiler key to your allowed domains and never commit the local environment file.
+Event maps use Leaflet with OpenStreetMap tiles and require no API key. The map displays OpenStreetMap attribution automatically. The public tile service is best-effort; follow its [usage policy](https://operations.osmfoundation.org/policies/tiles/) and do not bulk-download tiles.
 
 ## 10. Database Migration Commands
 
