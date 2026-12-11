@@ -2,6 +2,8 @@ import { Role } from '@prisma/client';
 import { Router } from 'express';
 import { authenticate, authorize } from '../../middleware/auth';
 import { validate } from '../../middleware/validate';
+import { bookingController } from '../bookings/booking.controller';
+import { bookTicketsSchema } from '../bookings/booking.schema';
 import { eventController } from './event.controller';
 import {
   addSeatsSchema,
@@ -56,4 +58,11 @@ eventRouter.get(
   authorize(Role.ADMIN),
   validate({ params: eventIdParamSchema }),
   eventController.listBookings,
+);
+
+eventRouter.post(
+  '/:id/book',
+  authenticate,
+  validate({ params: eventIdParamSchema, body: bookTicketsSchema }),
+  bookingController.book,
 );

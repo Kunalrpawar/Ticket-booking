@@ -33,7 +33,7 @@ export class EventController {
 
   getById = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const event = await eventService.getEventById(req.params.id!);
+      const event = await eventService.getEventById(req.params.id as string);
       sendSuccess(res, { event }, 'Event retrieved successfully', 200);
     } catch (err) {
       next(err);
@@ -42,7 +42,7 @@ export class EventController {
 
   update = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const event = await eventService.updateEvent(req.params.id!, req.body);
+      const event = await eventService.updateEvent(req.params.id as string, req.body);
       sendSuccess(res, { event }, 'Event updated successfully', 200);
     } catch (err) {
       next(err);
@@ -51,7 +51,7 @@ export class EventController {
 
   remove = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const result = await eventService.deleteEvent(req.params.id!);
+      const result = await eventService.deleteEvent(req.params.id as string);
       sendSuccess(res, result, 'Event deleted successfully', 200);
     } catch (err) {
       next(err);
@@ -60,7 +60,7 @@ export class EventController {
 
   addSeats = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const event = await eventService.addSeats(req.params.id!, req.body);
+      const event = await eventService.addSeats(req.params.id as string, req.body);
       sendSuccess(res, { event }, 'Seats added successfully', 200);
     } catch (err) {
       next(err);
@@ -69,7 +69,7 @@ export class EventController {
 
   listBookings = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const result = await eventService.getEventBookings(req.params.id!);
+      const result = await eventService.getEventBookings(req.params.id as string);
       sendSuccess(res, result, 'Event bookings retrieved successfully', 200);
     } catch (err) {
       next(err);
